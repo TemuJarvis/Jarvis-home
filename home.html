@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" class="ultron"><head><meta charset="utf-8">
+<title>Ultron home</title>
+<meta name="claude:search" content="A phone home screen look-alike with a glowing machine orb that never stops moving, a live clock and date, a red and blue theme switch, and rows of app icons that open real apps. Tapping the orb opens a voice assistant. Also called a launcher or fake home screen.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ultron">
+<link rel="apple-touch-icon" href="home-icon.png"><link rel="icon" href="home-icon.png">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--cy:#59b8ff;--bg:#050b15;--ink:#e6f4ff;--dim:#8fb0cf;--line:#1b3a5e;--t1:#174a7c;--t2:#081527;--glow:89,184,255;--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0v16L0 32.500v32L28 81v16M28 16l28 16.500v32L28 81' fill='none' stroke='%2359b4ff' stroke-opacity='.075'/%3E%3C/svg%3E")}
+.ultron{--cy:#ff4234;--bg:#330608;--ink:#ffe0da;--dim:#ffa89c;--line:#96231e;--t1:#a81a16;--t2:#47090b;--glow:255,66,52;--hex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0v16L0 32.500v32L28 81v16M28 16l28 16.500v32L28 81' fill='none' stroke='%23ff4234' stroke-opacity='.13'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--ink);font:500 16px Rajdhani,system-ui,sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+main{position:fixed;inset:0;background:radial-gradient(circle at 50% 38%,rgba(var(--glow),.3),rgba(var(--glow),.1) 210px,transparent 430px),linear-gradient(transparent 55%,#0009),var(--hex);display:flex;flex-direction:column;max-width:520px;margin:auto;padding:max(14px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+#clock{text-align:center;line-height:1;margin-top:8px;text-shadow:0 0 22px rgba(var(--glow),.8)}#clock b{display:block;font-size:clamp(46px,9.500dvh,82px);font-weight:400;color:#fff}#clock span{font-size:19px;color:var(--dim)}
+#orbit{position:relative;flex:1 1 0;min-height:120px;display:block;color:inherit;text-decoration:none}canvas{position:absolute;inset:0;width:100%;height:100%}#orbit span{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:17px;color:var(--dim)}
+#orbit:active{transform:scale(.97)}
+#pair{display:grid;grid-template-columns:1fr 1fr;width:190px;margin:4px auto 10px;border-bottom:1px solid var(--line)}#pair button{height:44px;padding:0;border:0;background:none;color:var(--dim);font:600 18px Rajdhani,system-ui,sans-serif;letter-spacing:.1em}#pair [aria-pressed=true]{color:#fff;box-shadow:inset 0 -3px var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.700dvh,16px) 0;padding:0 8px}
+.app{display:block;text-align:center;color:#fff;text-decoration:none;font-size:14.500px;line-height:1.1;touch-action:manipulation}
+.app i{display:grid;place-items:center;width:clamp(52px,7.700dvh,66px);aspect-ratio:1;margin:0 auto 5px;border-radius:24%;background:radial-gradient(circle at 50% 35%,var(--t1),var(--t2));border:1px solid color-mix(in srgb,var(--cy) 55%,transparent);box-shadow:inset 0 0 18px rgba(var(--glow),.3),0 0 14px rgba(var(--glow),.22)}
+.app svg{width:58%;fill:none;stroke:#fff;stroke-width:1.600;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px var(--cy))}.app:active i{filter:brightness(1.500);transform:scale(.92)}
+#dock{margin-top:clamp(12px,2.200dvh,24px);padding:12px 8px;border:1px solid var(--line);border-radius:30px;background:#0005}#dock .app span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#dock .app i{margin-bottom:0}
+dialog{width:min(350px,92vw);border:1px solid var(--cy);border-radius:20px;background:var(--t2);color:var(--ink);padding:20px;font-size:17px;line-height:1.35}dialog::backdrop{background:#000a}dialog h2{margin:0 0 6px;font-size:24px}dialog p{margin:0 0 14px}
+dialog button{display:block;width:100%;min-height:48px;margin-top:10px;border:1px solid var(--line);border-radius:12px;background:#0004;color:#fff;font:600 17px Rajdhani,system-ui,sans-serif}dialog button[aria-pressed=true]{background:var(--cy);color:#120202}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style></head><body>
+<main>
+<div id="clock"><b></b><span></span></div>
+<a id="orbit" href="https://claude.ai/artifact/Ch7u9nMUVKABuDbnTmixpr" target="_blank" rel="noopener"><canvas id="orb" aria-hidden="true"></canvas><span></span></a>
+<div id="pair" role="group" aria-label="Color and character"><button type="button">JARVIS</button><button type="button">ULTRON</button></div>
+<nav class="grid" id="grid" aria-label="Apps"></nav>
+<nav class="grid" id="dock" aria-label="Dock"></nav>
+</main>
+<dialog id="how"><h2></h2><p></p><button type="button" id="direct">Open it directly</button><button type="button" id="short"></button><button type="button" id="done">Done</button></dialog>
+<script>{
+const $=i=>document.getElementById(i);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('uh-'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('uh-'+k,JSON.stringify(v))}catch{}};
+// name, picture, address, 1 = an iPhone gives pages no way in, so it goes through a shortcut with the same name
+const APPS=[["Wallet", "M4 7h16v12H4zM4 7l11-3v3M15 13h5", "shoebox://"], ["App Store", "M12 4v10M8 10l4 4 4-4M4 16v4h16v-4", "itms-apps://itunes.apple.com"], ["Settings", "M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4", "App-prefs:", 1], ["Claude", "M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5zM12 2v3M12 19v3M2 12h3M19 12h3", "https://claude.ai/new"], ["Music", "M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0zM19 16a2.500 2.500 0 1 1-5 0 2.500 2.500 0 0 1 5 0z", "music://"], ["Chess", "M8 20h9M9 20c0-4 3-5 3-8-2 1.500-3 1-4 2-1.500 0-2.500-1-2-2.500L8.500 7l.5-3 2 1.500c4 0 6.500 4 6.500 8.500 0 2.500-.5 4-.5 6", "https://www.chess.com/play"], ["Safari", "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18", "https://www.google.com/"], ["YouTube", "M4 8h16v12H4zM8 3l4 5 4-5M10.500 11.500l4 2.500-4 2.500z", "youtube://"], ["Vinted", "M12 9V8a2 2 0 1 0-2-2M12 9l8.500 6.500c1 .8.500 2.500-.8 2.500H4.300c-1.300 0-1.800-1.700-.8-2.500z", "https://www.vinted.com/"], ["Phone", "M7 4l3 1 1 4-2 2a11 11 0 0 0 4 4l2-2 4 1 1 3c0 2-2 3-4 3C9 20 4 14 4 8c0-2 1-4 3-4z", "", 1], ["Messages", "M4 5h16v11h-9l-4 4v-4H4z", "sms:"]];
+const DOCK=['YouTube','Vinted','Phone','Messages'];
+let ways=load('ways',{});const cfg={mind:load('mind','dark')};
+const viaShort=a=>ways[a[0]]?ways[a[0]]==='short':!!a[3];
+const address=a=>viaShort(a)?'shortcuts://run-shortcut?name='+encodeURIComponent(a[0]):a[2];
+function draw1(a){const l=document.createElement('a'),i=document.createElement('i'),s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS('http://www.w3.org/2000/svg','path'),t=document.createElement('span');l.className='app';l.href=address(a);if(/^https/.test(l.href)){l.target='_blank';l.rel='noopener'}s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',a[1]);s.append(p);i.append(s);t.textContent=a[0];l.append(i,t);l.draggable=false;
+ // hold an icon to choose how it opens
+ let hold=0,held=false;const end=()=>clearTimeout(hold);l.addEventListener('pointerdown',()=>{held=false;hold=setTimeout(()=>{held=true;ask(a)},600)});for(const e of['pointerup','pointercancel','pointerleave'])l.addEventListener(e,end);l.addEventListener('contextmenu',e=>{e.preventDefault();if(!held){held=true;end();ask(a)}});l.addEventListener('click',e=>{if(held){e.preventDefault();held=false}});return l}
+function lay(){$('grid').replaceChildren(...APPS.filter(a=>!DOCK.includes(a[0])).map(draw1));$('dock').replaceChildren(...DOCK.map(n=>draw1(APPS.find(a=>a[0]===n))))}
+function ask(a){const d=$('how'),paint=()=>{d.querySelector('h2').textContent=a[0];d.querySelector('p').textContent=viaShort(a)?'It runs your shortcut named '+a[0]+'. Make it in the Shortcuts app: tap +, add Open App, pick '+a[0]+', and name it exactly '+a[0]+'.':'It opens straight from here. If that does not work, use a shortcut instead.';$('short').textContent='Use my shortcut named '+a[0];$('direct').hidden=!a[2];$('direct').setAttribute('aria-pressed',!viaShort(a));$('short').setAttribute('aria-pressed',viaShort(a))},pick=w=>{ways[a[0]]=w;save('ways',ways);lay();paint()};$('direct').onclick=()=>pick('direct');$('short').onclick=()=>pick('short');$('done').onclick=()=>d.close();paint();if(!d.open)d.showModal()}
+
+function wear(){document.documentElement.classList.toggle('ultron',!!cfg.mind);[...$('pair').children].forEach((b,i)=>b.setAttribute('aria-pressed',!!i===!!cfg.mind));$('orbit').lastElementChild.textContent='Tap to talk';$('orbit').setAttribute('aria-label','Open Jarvis and Ultron');burst=performance.now()}
+[...$('pair').children].forEach((b,i)=>b.onclick=()=>{cfg.mind=i?'dark':'';save('mind',cfg.mind);wear()});
+function tick(){const d=new Date(),t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,''),[b,s]=$('clock').children,w=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});if(b.textContent!==t)b.textContent=t;if(s.textContent!==w)s.textContent=w}
+/* the orb, the same drawing as in Jarvis */
+const cv=$('orb'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,rgb=()=>cfg.mind?[255,66,52]:[89,184,255],timers=[],frame={matches:()=>true};
+let mode='Speaking',burst=0,capn=null,perChar=66;const machine={env:null},speaker={},ownVoice=()=>false;
+const P=(1+Math.sqrt(5))/2,V=[[-1,P,0],[1,P,0],[-1,-P,0],[1,-P,0],[0,-1,P],[0,1,P],[0,-1,-P],[0,1,-P],[P,0,-1],[P,0,1],[-P,0,-1],[-P,0,1]].map(v=>{const l=Math.hypot(...v);return v.map(x=>x/l)}),E=[];
+{const near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),base=[];for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)if(near(V[i],V[j])<1.1)base.push([i,j]);
+ for(const[i,j]of base){const m=V[i].map((x,k)=>x+V[j][k]),l=Math.hypot(...m);V.push(m.map(x=>x/l))}
+ for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++)if(near(V[i],V[j])<.64)E.push([i,j])}
+let W=0,H=0,energy=.15,spin=0,last=0,born=0;
+// How loud he is right now: measured from the sound of his own voice. Claude's voice cannot be measured by a page,
+// so there the letters he is on stand in for it: vowels open, consonants half, gaps closed.
+let loud=0,wasLoud=0,lastRing=0,heardAt=0;const trail=new Float32Array(49),rings=[],sparks=[];
+let level=function(s){if(mode!=='Speaking')return 0;if(machine.env)return machine.env[Math.floor(speaker.currentTime*50)]||0;if(ownVoice())return 0;const c=capn;if(c?.on&&c.lines[c.at]&&c.stamp){if(performance.now()-c.stamp>700)return .04;const ch=c.lines[c.at][Math.floor((c.ms+performance.now()-c.stamp)/perChar)]||' ';return/[aeiouy]/i.test(ch)?.95:/[a-z0-9]/i.test(ch)?.45:.04}return .45+.4*Math.sin(s*11)*Math.sin(s*4.3)}
+// Drawn as instruments round a core. It powers up once on opening; the outer bars move with his voice.
+function draw(ts){if(W<4||H<4)return;const dt=Math.min(50,ts-last||16);last=ts;const alarm=timers.some(t=>t.rang),s=ts/1000,T=Math.PI*2;born||=ts;
+ const goal=alarm?1:{Ready:.15,Listening:.6,Thinking:.4,Speaking:.3+.7*loud}[mode];energy=still?goal:energy+(goal-energy)*.08;
+ const up=k=>{if(still)return 1;const x=Math.max(0,Math.min(1,(ts-born-k*170)/750));return 1-(1-x)**3};
+
+ const now=level(s);loud+=(now-loud)*(now>loud?.55:.2);if(ts-heardAt>28){heardAt=ts;trail.copyWithin(1,0);trail[0]=loud}
+ if(!still&&mode==='Speaking'&&loud>.5&&loud-wasLoud>.04&&ts-lastRing>190){lastRing=ts;rings.push(ts);if(rings.length>5)rings.shift();for(let i=0;i<4&&sparks.length<28;i++)sparks.push({a:Math.random()*7,v:.25+Math.random()*.5,t:ts})}wasLoud=loud;
+ spin+=dt/1000*(mode==='Thinking'?2.2:.35+loud*1.1);
+ const tiny=H<70,cx=W/2,cy=tiny?H/2:H/2-13,R=tiny?H/2-2:Math.max(20,Math.min(W<690?W*.385:W/2-8,H/2-16)),col=a=>alarm?`rgba(255,130,98,${a})`:`rgba(${rgb()},${a})`;
+ const arc=(r,a,b,w,o)=>{if(b<=a)return;g.lineWidth=w;g.strokeStyle=col(o);g.beginPath();g.arc(cx,cy,r,a,b);g.stroke()},on=(r,a)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r];
+ g.clearRect(0,0,W,H);const gl=g.createRadialGradient(cx,cy,0,cx,cy,R);gl.addColorStop(0,col(Math.min(.95,.34+energy*.34+loud*.22)));gl.addColorStop(.55,col(.1+energy*.08));gl.addColorStop(1,col(0));g.fillStyle=gl;g.fillRect(0,0,W,H);
+ if(!tiny){
+  // lines out to the four readouts
+  if(H>200&&innerHeight>520&&!frame.matches('.talking,.solo')){const bw=W>=690?168:86,k=up(4);for(const[side,y,a]of[[0,48,-2.5],[1,48,-.64],...(innerHeight>620?[[0,H-84,2.55],[1,H-84,.59]]:[])]){const[ex,ey]=on(R*.985,a),x0=side?W:0,x1=side?W-bw:bw;g.strokeStyle=col(.5);g.lineWidth=1;g.beginPath();g.moveTo(x0,y);g.lineTo(x0+(x1-x0)*k,y);if(k>.95&&(side?x1>ex:x1<ex))g.lineTo(ex,ey);g.stroke();if(k>.95){g.fillStyle=col(.95);g.beginPath();g.arc(ex,ey,2.5,0,T);g.fill()}}}
+  arc(R*.985,-1.571,-1.571+T*up(3),1,.35);
+  for(let i=0;i<4;i++)arc(R*.985,i*T/4+.62,i*T/4+.62+.33*up(3),3,.9);
+  // the voice: bars that stand out from the ring
+  g.strokeStyle=col(.75);g.lineWidth=2;g.beginPath();const n=96;for(let i=0;i<n;i++){const a=i/n*T,v=mode==='Speaking'?trail[Math.min(48,Math.abs(i-n/2))]*(.55+.45*Math.abs(Math.sin(i*2.7))):mode==='Listening'?Math.abs(Math.sin(i*1.7+s*7)*Math.sin(i*.61-s*4.3)):mode==='Thinking'?Math.max(0,1-((i/n-s*.55)%1+1)%1*3.5):.12,l=R*(.012+(mode==='Speaking'?.12*v:.085*v*(.35+energy)))*up(2),[x,y]=on(R*.86,a),[X,Y]=on(R*.86+l,a);g.moveTo(x,y);g.lineTo(X,Y)}g.stroke();
+  for(let i=0;i<3;i++){const a=spin*.4+i*T/3;arc(R*.79,a,a+1.55*up(2),R*.03,.42);arc(R*.79,a+1.62,a+1.62+.12*up(2),R*.03,.95)}
+  const k1=up(1);for(const b of[true,false]){g.strokeStyle=col(b?.85:.35);g.lineWidth=b?1.6:1;g.beginPath();for(let i=0;i<60&&i/60<=k1;i++)if((i%5===0)===b){const a=i/60*T-spin*.12;g.moveTo(...on(R*.72,a));g.lineTo(...on(R*(b?.665:.695),a))}g.stroke()}
+  for(let i=0;i<2;i++){const a=-spin*.7+i*Math.PI;arc(R*.61,a,a+2.2*up(1),1.5,.7)}
+  g.fillStyle=col(.9);for(let i=0;i<4;i++){const a=spin*.4+i*T/4,[x,y]=on(R*.92,a),d=R*.022;g.beginPath();g.moveTo(...on(R*.9,a));g.lineTo(x+Math.cos(a+1.571)*d,y+Math.sin(a+1.571)*d);g.lineTo(x-Math.cos(a+1.571)*d,y-Math.sin(a+1.571)*d);g.fill()}
+ }else{arc(R,0,T,1.5,.9);for(let i=0;i<3;i++){const a=spin+i*T/3;arc(R*.76,a,a+1.3,2.5,.65)}}
+ const talking=!still&&loud>.02,q=R*(tiny?.5:.42+energy*.05+loud*.07),cA=Math.cos(spin),sA=Math.sin(spin),cB=.92,sB=.39,p=V.map(([x,y,z],k)=>{if(talking){const m=1+loud*(cfg.mind?.2*Math.sin(k*5.1+s*31):.13*Math.sin(k*2.4+s*13));x*=m;y*=m;z*=m}const X=x*cA+z*sA,Z=z*cA-x*sA,Y=y*cB-Z*sB;return[cx+X*q,cy+Y*q,y*sB+Z*cB]});
+ if(!tiny&&!still){
+  // each stressed sound sends a ring out from the core, and a few sparks with it
+  for(let i=rings.length;i--;){const k=(ts-rings[i])/900;if(k>=1){rings.splice(i,1);continue}arc(R*(.46+.56*k),0,T,2.5*(1-k)+.5,.6*(1-k))}
+  g.fillStyle=col(.95);for(let i=sparks.length;i--;){const o=sparks[i],k=(ts-o.t)/1000;if(k>=1){sparks.splice(i,1);continue}const[x,y]=on(R*(.45+o.v*k),o.a+k*.5),z=R*.014*(1-k)+.4;g.fillRect(x-z,y-z,z*2,z*2)}
+  if(talking){// a line round the core that takes the shape of his voice; Ultron's is torn, Jarvis's is smooth
+   g.strokeStyle=col(.35+.6*loud);g.lineWidth=1.6;g.beginPath();const N=cfg.mind?64:90;for(let i=0;i<=N;i++){const a=i/N*T,w=trail[Math.min(48,Math.round(Math.abs(((i/N+.25)%1)-.5)*48))],[x,y]=on(R*(.545+.06*w*(cfg.mind?(i%2?1:-.7):Math.sin(i*.838+s*9))),a);i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+   if(cfg.mind&&loud>.6){g.strokeStyle=col(.85);g.lineWidth=1.2;g.beginPath();for(let b=0;b<2;b++){let a=Math.random()*T,d=.46;g.moveTo(...on(R*d,a));while(d<.8){d+=.07;a+=(Math.random()-.5)*.22;g.lineTo(...on(R*d,a))}}g.stroke()}}}
+ g.lineWidth=tiny?.7:1;for(let k=0;k<4;k++){g.strokeStyle=col(.25+k*.18);g.beginPath();for(const[i,j]of E)if(Math.min(3,Math.floor((p[i][2]+p[j][2]+2)))===k){g.moveTo(p[i][0],p[i][1]);g.lineTo(p[j][0],p[j][1])}g.stroke()}
+ if(!tiny)for(const[x,y,z]of p){g.fillStyle=`rgba(${cfg.mind?'255,150,138':'235,250,255'},${.25+(z+1)*.37})`;g.beginPath();g.arc(x,y,1+(z+1)*.9,0,7);g.fill()}}
+
+// He stirs by himself every few seconds, as if he were speaking, and rests in between.
+const pulse=t=>{const u=((t-burst)/1000)%9;if(u<0||u>4.2)return 0;const e=Math.min(1,u/.4,(4.2-u)/.7);return e*(.1+.9*Math.abs(Math.sin(u*7.3)*Math.sin(u*3.1+.6))**.7)};
+level=()=>pulse(performance.now());
+let raf=0,was=0;const loop=t=>{raf=requestAnimationFrame(loop);if(t-was<(loud>.02?28:45))return;was=t;draw(t)};
+new ResizeObserver(()=>{const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);draw(last||1)}).observe(cv);
+document.addEventListener('visibilitychange',()=>{cancelAnimationFrame(raf);if(!document.hidden){tick();burst=performance.now();if(!still)raf=requestAnimationFrame(loop)}});
+lay();wear();tick();setInterval(tick,1000);if(!still)raf=requestAnimationFrame(loop);
+}</script></body></html>
